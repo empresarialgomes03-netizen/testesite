@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Ela disse SIM!</title>
+<style>
+body {
+  background-color: #ffe6e6;
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 {
+  color: #e60073;
+  margin-top: 50px;
+  font-size: 3em;
+}
+.confete, .coracao {
+  position: absolute;
+  font-size: 2em;
+}
+</style>
+</head>
+<body>
+
+<h1>💍 Ela disse SIM! 🎉</h1>
+
+<!-- playsinline ajuda no iOS; 'autoplay' + 'muted' aumentam chance de autoplay -->
+<audio id="musica" src="musica.mp3" preload="auto" loop autoplay muted playsinline></audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+function iniciarMusicaRobusto() {
+  try {
+    // começa mutado (normalmente permitido), depois desmuta
+    musica.muted = true;
+    musica.currentTime = 0;
+    musica.play().then(() => {
+      // dá um pequeno tempo e desmuta
+      setTimeout(() => { musica.muted = false; }, 200);
+    }).catch(() => {
+      // se ainda bloquear, garante no primeiro toque/clique
+      window.addEventListener("pointerdown", () => {
+        musica.muted = false;
+        musica.play().catch(() => {});
+      }, { once: true });
+    });
+  } catch(e){}
+}
+
+// se o presente definiu a intenção de tocar, tenta começar já
+if (localStorage.getItem('musicShouldPlay') === '1') {
+  iniciarMusicaRobusto();
+  // opcional: limpa a flag para não ficar persistindo
+  // localStorage.removeItem('musicShouldPlay');
+} else {
+  iniciarMusicaRobusto();
+}
+
+// Efeitos visuais
+function criarElemento(emoji) {
+  const elem = document.createElement("span");
+  elem.innerText = emoji;
+  elem.style.left = Math.random() * window.innerWidth + "px";
+  elem.style.top = "-20px";
+  elem.style.fontSize = Math.random()*20 + 20 + "px";
+  document.body.appendChild(elem);
+  let y = -20;
+  const queda = setInterval(() => {
+    y += 3;
+    elem.style.top = y + "px";
+    if (y > window.innerHeight) {
+      elem.remove();
+      clearInterval(queda);
+    }
+  }, 30);
+}
+setInterval(() => criarElemento("❤️"), 100);
+setInterval(() => criarElemento("🎉"), 150);
+</script>
+
+</body>
+</html>

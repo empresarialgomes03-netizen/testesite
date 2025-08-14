@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Um recado para você ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Dancing Script', cursive;
+  background-color: #ffe6e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.texto {
+  font-size: 2em;
+  color: #e60073;
+  max-width: 800px;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #e60073;
+  color: white;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #ff1a99;
+}
+
+.coracao {
+  position: absolute;
+  font-size: 2em;
+  color: #e60073;
+  animation: cair linear forwards;
+}
+
+@keyframes cair {
+  0% { transform: translateY(-50px); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="texto" id="mensagem">
+“Desde o momento em que você entrou na minha vida, tudo mudou para melhor.
+Você é minha melhor amiga, minha confidente, minha parceira de todas as horas.
+É com você que eu dou risada, que eu sonho e que eu enfrento tudo.
+Eu te amo mais do que consigo colocar em palavras.
+Você é a pessoa que eu escolhi para caminhar comigo para sempre.”
+</div>
+
+<button id="continuar">Continuar ❤️</button>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const nome = urlParams.get('nome') || "Você";
+const aniversario = urlParams.get('aniversario') || "";
+
+document.getElementById('continuar').addEventListener('click', () => {
+  window.location.href = `presente.html?nome=${encodeURIComponent(nome)}&aniversario=${encodeURIComponent(aniversario)}`;
+});
+
+// corações caindo
+function criarCoracao() {
+  const coracao = document.createElement('div');
+  coracao.classList.add('coracao');
+  coracao.innerHTML = '❤️';
+  coracao.style.left = Math.random() * window.innerWidth + 'px';
+  coracao.style.top = '-30px';
+  coracao.style.fontSize = (Math.random() * 20 + 20) + 'px';
+  coracao.style.animationDuration = (Math.random() * 3 + 2) + 's';
+  document.body.appendChild(coracao);
+  setTimeout(() => coracao.remove(), 5000);
+}
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>

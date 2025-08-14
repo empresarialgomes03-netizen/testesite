@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Vai aceitar sim!</title>
+<style>
+body {
+  background-color: #fff0f5;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding-top: 50px;
+}
+h1 {
+  color: #e60073;
+  font-size: 2.5em;
+}
+img {
+  margin-top: 30px;
+  max-width: 90%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<h1>VAI ACEITAR SIM 😼🔪</h1>
+<img src="gatinho.png" alt="Gatinho com faca"
+     onerror="this.onerror=null;this.src='https://i.imgur.com/Lq6g1tG.jpeg';">
+
+<audio id="musica" src="musica.mp3" preload="auto" loop autoplay></audio>
+<script>
+const musica = document.getElementById('musica');
+musica.play().catch(()=>console.log("Clique para liberar o áudio."));
+</script>
+
+</body>
+</html>

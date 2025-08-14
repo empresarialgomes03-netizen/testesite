@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Presente Especial</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Dancing Script', cursive;
+  background-color: #ffe6e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  flex-direction: column;
+  text-align: center;
+}
+#caixa {
+  width:150px; height:150px; background-color:#e60073;
+  border-radius:15px; cursor:pointer; display:flex;
+  justify-content:center; align-items:center; font-size:2em; color:white;
+  animation:pulse 1s infinite; transition: transform 0.5s ease;
+}
+@keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.1);} 100%{transform:scale(1);} }
+#mensagemFinal {
+  display:none; color:#e60073;
+}
+#nomeFinal, #pedidoFinal {
+  font-size:3em;
+  margin: 10px 0;
+}
+button {
+  padding: 15px 30px;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 20px;
+}
+#sim { background-color: #4CAF50; color: white; }
+#nao { background-color: #f44336; color: white; }
+.emoji {
+  position:absolute;
+  font-size:2em;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  0%{transform:translateY(-50px); opacity:1;}
+  100%{transform:translateY(100vh); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<audio id="musica" src="musica.mp3" preload="auto" loop></audio>
+
+<div id="caixa">🎁</div>
+<div id="mensagemFinal">
+  <div id="nomeFinal"></div>
+  <div id="pedidoFinal"></div>
+  <button id="sim">SIM ❤️</button>
+  <button id="nao">NÃO 💔</button>
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const nome = urlParams.get('nome') || "Você";
+const caixa = document.getElementById("caixa");
+const mensagem = document.getElementById("mensagemFinal");
+const nomeFinal = document.getElementById("nomeFinal");
+const pedidoFinal = document.getElementById("pedidoFinal");
+const musica = document.getElementById("musica");
+const storage = window.localStorage;
+
+function criarEmoji(emoji){
+  const span=document.createElement("span");
+  span.className="emoji";
+  span.innerText=emoji;
+  span.style.left=Math.random()*window.innerWidth+"px";
+  span.style.top="-30px";
+  span.style.fontSize=(Math.random()*20+20)+"px";
+  span.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(span);
+  setTimeout(()=>span.remove(),5000);
+}
+
+function digitarTexto(texto, elemento, callback){
+  let i=0;
+  function digitar(){
+    if(i<texto.length){
+      elemento.innerHTML+=texto[i];
+      i++;
+      setTimeout(digitar,100);
+    } else if(callback){ callback(); }
+  }
+  digitar();
+}
+
+caixa.addEventListener("click", ()=>{
+  musica.play().then(()=>{
+    storage.setItem('musicShouldPlay','1');
+  }).catch(()=>console.log("Permissão necessária para tocar música"));
+  caixa.style.display="none";
+  mensagem.style.display="block";
+  
+  setInterval(()=>criarEmoji("❤️"),200);
+  setInterval(()=>criarEmoji("🎉"),300);
+
+  digitarTexto(nome, nomeFinal, ()=>{
+    digitarTexto("QUER SE CASAR COMIGO?? 💍❤️", pedidoFinal);
+  });
+},{once:true});
+
+document.getElementById("sim").addEventListener("click", ()=>{
+  storage.setItem('musicShouldPlay','1');
+  window.location.href="sim.html";
+});
+document.getElementById("nao").addEventListener("click", ()=>{
+  storage.setItem('musicShouldPlay','1');
+  window.location.href="nao.html";
+});
+</script>
+
+</body>
+</html>
